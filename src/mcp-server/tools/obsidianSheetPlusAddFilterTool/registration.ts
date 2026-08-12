@@ -45,7 +45,7 @@ export async function registerObsidianSheetPlusAddFilterTool(
           description: toolDescription,
           inputSchema: ObsidianSheetPlusAddFilterInputSchema.shape as any,
         },
-        async (params: z.infer<typeof ObsidianSheetPlusAddFilterInputSchema>) => {
+        async (params: any) => {
           const handlerContext: RequestContext = requestContextService.createRequestContext({
             parentContext: registrationContext,
             operation: "HandleObsidianSheetPlusAddFilterRequest",

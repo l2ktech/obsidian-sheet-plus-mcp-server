@@ -15,7 +15,17 @@ export async function setRangeStyle(
 ) {
   try {
     logger.info("Setting range style in Obsidian Sheet Plus API", requestContext);
-    const result = await obsidianSheetPlusService.setRangeStyle(params, requestContext);
+    const style = { ...params.style };
+    if (style.horizontalAlignment !== undefined) {
+      // Univer represents right alignment as "normal" in the REST wrapper.
+      style.horizontalAlign = style.horizontalAlignment === "right" ? "normal" : style.horizontalAlignment;
+      delete style.horizontalAlignment;
+    }
+    if (style.verticalAlignment !== undefined) {
+      style.verticalAlign = style.verticalAlignment === "center" ? "middle" : style.verticalAlignment;
+      delete style.verticalAlignment;
+    }
+    const result = await obsidianSheetPlusService.setRangeStyle({ ...params, style }, requestContext);
     logger.info(`Range style set successfully for range ${params.range}`, requestContext);
     
     return result;
