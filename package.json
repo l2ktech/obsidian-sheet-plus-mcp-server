@@ -1,6 +1,6 @@
 {
   "name": "obsidian-sheet-plus-mcp-server",
-  "version": "0.0.6",
+  "version": "0.0.6-l2k.1",
   "description": "Obsidian Sheet Plus MCP (Model Context Protocol) server that enables AI agents and development tools to interact with Obsidian spreadsheets. It provides a comprehensive suite of tools for reading, writing, and managing sheet data, acting as a bridge to the Obsidian Sheet Plus plugin.",
   "main": "dist/index.js",
   "files": [
@@ -15,14 +15,16 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ljcoder2015/obsidian-sheet-plus-mcp-server.git"
+    "url": "git+https://github.com/l2ktech/obsidian-sheet-plus-mcp-server.git"
   },
   "bugs": {
-    "url": "https://github.com/ljcoder2015/obsidian-sheet-plus-mcp-server/issues"
+    "url": "https://github.com/l2ktech/obsidian-sheet-plus-mcp-server/issues"
   },
-  "homepage": "https://github.com/ljcoder2015/obsidian-sheet-plus-mcp-server",
+  "homepage": "https://github.com/l2ktech/obsidian-sheet-plus-mcp-server",
   "scripts": {
-    "build": "tsc && chmod +x dist/index.js 2>/dev/null || true",
+    "build": "tsc && (chmod +x dist/index.js 2>/dev/null || true)",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test tests/*.test.mjs",
     "start": "node dist/index.js",
     "start:stdio": "MCP_LOG_LEVEL=debug MCP_TRANSPORT_TYPE=stdio node dist/index.js",
     "start:http": "MCP_LOG_LEVEL=debug MCP_TRANSPORT_TYPE=http node dist/index.js",
@@ -86,6 +88,6 @@
     "@types/js-yaml": "4.0.9",
     "@types/node": "24.0.3",
     "prettier": "3.5.3",
-    "typedoc": "0.28.5"
+    "typedoc": "0.28.13"
   }
 }

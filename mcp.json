@@ -1,21 +1,21 @@
 {
   "mcpServers": {
     "obsidian-sheet-plus-mcp-server-stdio": {
-      "command": "npx",
-      "args": ["obsidian-sheet-plus-mcp-server"],
+      "command": "node",
+      "args": ["dist/index.js"],
       "env": {
-        "OBSIDIAN_SHEET_PLUS_API_KEY": "qddy8xj4fzcy9usxykf27m",
-        "OBSIDIAN_SHEET_PLUS_BASE_URL": "http://127.0.0.1:3000",
+        "OBSIDIAN_SHEET_PLUS_API_KEY": "SET_LOCALLY",
+        "OBSIDIAN_SHEET_PLUS_BASE_URL": "http://127.0.0.1:33000",
         "MCP_TRANSPORT_TYPE": "stdio",
         "MCP_LOG_LEVEL": "debug"
       }
     },
     "obsidian-sheet-plus-mcp-server-http": {
-      "command": "npx",
-      "args": ["obsidian-sheet-plus-mcp-server"],
+      "command": "node",
+      "args": ["dist/index.js"],
       "env": {
-        "OBSIDIAN_SHEET_PLUS_API_KEY": "qddy8xj4fzcy9usxykf27m",
-        "OBSIDIAN_SHEET_PLUS_BASE_URL": "http://127.0.0.1:3000",
+        "OBSIDIAN_SHEET_PLUS_API_KEY": "SET_LOCALLY",
+        "OBSIDIAN_SHEET_PLUS_BASE_URL": "http://127.0.0.1:33000",
         "MCP_TRANSPORT_TYPE": "http",
         "MCP_HTTP_PORT": "3010",
         "MCP_HTTP_HOST": "127.0.0.1",
